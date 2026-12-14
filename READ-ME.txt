@@ -1,0 +1,28 @@
+# Homework 11: Scraping
+
+For this homework I scraped websites with requests and Beautiful Soup and turned what I found into dataframes.
+
+## 1. New York apples
+
+I scraped the list of apple varieties from the New York Apple Association website: https://www.applesfromny.com/varieties/
+
+What I did:
+- Downloaded the page with `requests`. At first the site blocked me (status code 403), so I added a User-Agent header to pretend to be Chrome on a Mac. Then it worked (200).
+- Read the page with Beautiful Soup and found each apple's box with `.select()`
+- Took the name, description, sweet-to-tart score, image and page link for each apple
+- Put everything in a dataframe
+
+## 2. Louisiana corrections locations
+
+I scraped the list of prisons, probation and parole offices, work programs and local jails from the Louisiana Department of Public Safety & Corrections: https://doc.la.gov/about-the-dpsc/facility-locations/
+
+What I did:
+- Took the ID, name, phone number and link for each location
+- Some locations don't have a phone number, which broke my code, so I used `try/except` to leave it blank
+- Looped over the four sections of the page to add a column saying which section each location is in
+- Scraped the map pins to get the latitude and longitude of each location
+- Merged the locations with the pins using the location ID and saved it as `la_locations.csv`
+
+## Tools
+
+Python, requests, Beautiful Soup, pandas
